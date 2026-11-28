@@ -1,4 +1,4 @@
-/*CORE_START*/
+
 async function convertFastq(file, opts, onProgress) {
   const t0 = performance.now();
   let loaded = 0;
