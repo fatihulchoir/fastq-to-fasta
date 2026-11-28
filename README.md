@@ -11,3 +11,5 @@ Built to help process whole-genome sequencing (WGS) data from *Klebsiella pneumo
 3. Click **Convert to FASTA**, then **Save FASTA** for each file.
 
 Statistics per file: number of reads, total bases, mean read length and length range, GC content, N bases, Q20, Q30, and mean quality.
+
+**Demo:** [fatihulchoir.github.io/fastq-to-fasta](https://fatihulchoir.github.io/fastq-to-fasta/)
