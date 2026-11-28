@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FASTQ ke FASTA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <h1>FASTQ ke FASTA</h1>
+    <p class="lede">Ubah hasil sequencing (.fastq, .fq, atau yang dikompres .gz) menjadi FASTA dan lihat statistik read-nya. File dibaca langsung di browser, tidak diunggah ke server mana pun.</p>
+  </header>
+
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-no">1</span><h2 id="s1">Pilih file</h2></div>
+    <label class="drop" id="drop">
+      <input type="file" id="file" multiple accept=".fastq,.fq,.gz,.fastq.gz,.fq.gz">
+      <strong>Tarik file ke sini atau klik untuk memilih</strong>
+      <small>Bisa beberapa file sekaligus, misalnya sampel_1.fq.gz dan sampel_2.fq.gz (paired-end)</small>
+    </label>
+    <div class="row">
+      <label class="opt"><input type="checkbox" id="opt-id"> Pakai ID read saja (buang teks setelah spasi pada nama read)</label>
+      <button type="button" id="btn-example">Muat contoh</button>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-no">2</span><h2 id="s2">Ubah ke FASTA</h2></div>
+    <div class="row">
+      <button type="button" class="primary" id="btn-run" disabled>Ubah ke FASTA</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <div class="results" id="results"></div>
+  </section>
+
+  <section class="step info" aria-labelledby="s3">
+    <h2 id="s3">Setelah jadi FASTA</h2>
+    <p>Konversi ini hanya membuang skor kualitas. Isinya masih jutaan read pendek, belum genom. Untuk pohon filogenetik, lanjutkan ke assembly (misalnya SPAdes, yang lebih baik memakai FASTQ aslinya) lalu bandingkan antar sampel.</p>
+    <p><strong>Statistik:</strong> Q20 dan Q30 adalah persen basa dengan skor kualitas Phred minimal 20 dan 30 (pengkodean Phred+33 yang dipakai Illumina). GC dihitung dari seluruh basa.</p>
+    <p><strong>File sangat besar:</strong> hasil FASTA ditampung di memori browser sebelum disimpan. Jika hasilnya diperkirakan lebih dari sekitar 1 GB (kira-kira separuh ukuran FASTQ yang sudah dibuka dari .gz), browser bisa kehabisan memori. Pakai perintah ini untuk file seperti itu.</p>
+    <div class="cmdrow">
+      <code class="cmd" id="cmd">seqtk seq -a sampel.fastq.gz &gt; sampel.fasta</code>
+      <button type="button" id="btn-copy">Salin perintah</button>
+      <span class="note" id="copy-msg" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
